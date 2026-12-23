@@ -1,0 +1,16 @@
+[package]
+name = "canlog-ui"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["dylib"]
+
+[dependencies]
+canlog-core = { path = "../core" }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "clipboard"] }
+egui_extras = "0.38"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

@@ -1,0 +1,150 @@
+VERSION ""
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    BA_DEF_DEF_
+    BA_DEF_REL_
+    BA_REL_
+    BA_DEF_DEF_REL_
+    BU_SG_REL_
+    BU_EV_REL_
+    BU_BO_REL_
+    SIG_GROUP_
+    SIG_VALTYPE_
+    SG_MUL_VAL_
+
+BS_: 500000
+
+BU_: BCM Tester
+
+BO_ 512 BDY_DoorStatus: 8 BCM
+ SG_ DoorFL : 0|2@1+ (1,0) [0|3] "" Tester
+ SG_ DoorFR : 2|2@1+ (1,0) [0|3] "" Tester
+ SG_ DoorRL : 4|2@1+ (1,0) [0|3] "" Tester
+ SG_ DoorRR : 6|2@1+ (1,0) [0|3] "" Tester
+ SG_ LockState : 8|2@1+ (1,0) [0|3] "" Tester
+ SG_ TrunkOpen : 10|1@1+ (1,0) [0|1] "" Tester
+ SG_ HoodOpen : 11|1@1+ (1,0) [0|1] "" Tester
+ SG_ KeyFobPresent : 12|1@1+ (1,0) [0|1] "" Tester
+ SG_ AlarmState : 13|2@1+ (1,0) [0|3] "" Tester
+ SG_ WindowFL : 16|8@1+ (5,0) [0|100] "%" Tester
+ SG_ WindowFR : 24|8@1+ (5,0) [0|100] "%" Tester
+ SG_ WindowRL : 32|8@1+ (5,0) [0|100] "%" Tester
+ SG_ WindowRR : 40|8@1+ (5,0) [0|100] "%" Tester
+
+BO_ 513 BDY_LightStatus: 8 BCM
+ SG_ PositionLamp : 0|1@1+ (1,0) [0|1] "" Tester
+ SG_ LowBeam : 1|1@1+ (1,0) [0|1] "" Tester
+ SG_ HighBeam : 2|1@1+ (1,0) [0|1] "" Tester
+ SG_ TurnLeft : 3|1@1+ (1,0) [0|1] "" Tester
+ SG_ TurnRight : 4|1@1+ (1,0) [0|1] "" Tester
+ SG_ Hazard : 5|1@1+ (1,0) [0|1] "" Tester
+ SG_ DayRunning : 6|1@1+ (1,0) [0|1] "" Tester
+ SG_ RearFog : 7|1@1+ (1,0) [0|1] "" Tester
+ SG_ FrontFog : 8|1@1+ (1,0) [0|1] "" Tester
+ SG_ InteriorLamp : 9|1@1+ (1,0) [0|1] "" Tester
+ SG_ AmbientLevel : 12|8@1+ (0.4,0) [0|100] "%" Tester
+ SG_ AutoLight : 20|1@1+ (1,0) [0|1] "" Tester
+ SG_ LightFault : 21|4@1+ (1,0) [0|15] "" Tester
+
+BO_ 514 BDY_ClimateStatus: 8 BCM
+ SG_ CabinTemp : 0|8@1+ (0.5,-40) [-40|87.5] "degC" Tester
+ SG_ SetTemp : 8|8@1+ (0.5,0) [0|35] "degC" Tester
+ SG_ FanLevel : 16|4@1+ (1,0) [0|7] "" Tester
+ SG_ AcOn : 20|1@1+ (1,0) [0|1] "" Tester
+ SG_ DefrostFront : 21|1@1+ (1,0) [0|1] "" Tester
+ SG_ DefrostRear : 22|1@1+ (1,0) [0|1] "" Tester
+ SG_ Recirculation : 23|1@1+ (1,0) [0|1] "" Tester
+ SG_ AirQuality : 24|8@1+ (2,0) [0|500] "ug/m3" Tester
+ SG_ FilterLife : 32|8@1+ (0.4,0) [0|100] "%" Tester
+ SG_ SeatHeatDriver : 40|3@1+ (1,0) [0|5] "" Tester
+ SG_ SeatHeatPassenger : 43|3@1+ (1,0) [0|5] "" Tester
+ SG_ ClimateMode : 46|2@1+ (1,0) [0|3] "" Tester
+
+CM_ "车身经典 CAN 示例网络";
+CM_ BU_ BCM "车身控制器";
+CM_ BU_ Tester "测试设备";
+CM_ BO_ 512 "车门与车窗状态";
+CM_ SG_ 512 DoorFL "左前门状态";
+CM_ SG_ 512 DoorFR "右前门状态";
+CM_ SG_ 512 DoorRL "左后门状态";
+CM_ SG_ 512 DoorRR "右后门状态";
+CM_ SG_ 512 LockState "中控锁状态";
+CM_ SG_ 512 TrunkOpen "行李箱开启";
+CM_ SG_ 512 HoodOpen "前舱盖开启";
+CM_ SG_ 512 KeyFobPresent "钥匙在车内";
+CM_ SG_ 512 AlarmState "防盗告警状态";
+CM_ SG_ 512 WindowFL "左前车窗开度";
+CM_ SG_ 512 WindowFR "右前车窗开度";
+CM_ SG_ 512 WindowRL "左后车窗开度";
+CM_ SG_ 512 WindowRR "右后车窗开度";
+CM_ BO_ 513 "灯光状态";
+CM_ SG_ 513 PositionLamp "示宽灯";
+CM_ SG_ 513 LowBeam "近光灯";
+CM_ SG_ 513 HighBeam "远光灯";
+CM_ SG_ 513 TurnLeft "左转向灯";
+CM_ SG_ 513 TurnRight "右转向灯";
+CM_ SG_ 513 Hazard "危险报警灯";
+CM_ SG_ 513 DayRunning "日间行车灯";
+CM_ SG_ 513 RearFog "后雾灯";
+CM_ SG_ 513 FrontFog "前雾灯";
+CM_ SG_ 513 InteriorLamp "阅读灯";
+CM_ SG_ 513 AmbientLevel "氛围灯亮度";
+CM_ SG_ 513 AutoLight "自动大灯";
+CM_ SG_ 513 LightFault "灯光故障码";
+CM_ BO_ 514 "空调与座舱舒适状态";
+CM_ SG_ 514 CabinTemp "车内温度";
+CM_ SG_ 514 SetTemp "设定温度";
+CM_ SG_ 514 FanLevel "风量档位";
+CM_ SG_ 514 AcOn "空调压缩机";
+CM_ SG_ 514 DefrostFront "前除霜";
+CM_ SG_ 514 DefrostRear "后除霜";
+CM_ SG_ 514 Recirculation "内循环";
+CM_ SG_ 514 AirQuality "PM2.5 浓度";
+CM_ SG_ 514 FilterLife "滤芯剩余寿命";
+CM_ SG_ 514 SeatHeatDriver "主驾座椅加热";
+CM_ SG_ 514 SeatHeatPassenger "副驾座椅加热";
+CM_ SG_ 514 ClimateMode "空调模式";
+VAL_ 512 DoorFL 0 "Closed" 1 "Open" 2 "Ajar" 3 "Invalid" ;
+VAL_ 512 DoorFR 0 "Closed" 1 "Open" 2 "Ajar" 3 "Invalid" ;
+VAL_ 512 DoorRL 0 "Closed" 1 "Open" 2 "Ajar" 3 "Invalid" ;
+VAL_ 512 DoorRR 0 "Closed" 1 "Open" 2 "Ajar" 3 "Invalid" ;
+VAL_ 512 LockState 0 "Unlocked" 1 "Locked" 2 "DoubleLocked" 3 "Fault" ;
+VAL_ 512 TrunkOpen 0 "Closed" 1 "Open" ;
+VAL_ 512 HoodOpen 0 "Closed" 1 "Open" ;
+VAL_ 512 KeyFobPresent 0 "No" 1 "Yes" ;
+VAL_ 512 AlarmState 0 "Idle" 1 "Armed" 2 "Triggered" 3 "Fault" ;
+VAL_ 513 PositionLamp 0 "Off" 1 "On" ;
+VAL_ 513 LowBeam 0 "Off" 1 "On" ;
+VAL_ 513 HighBeam 0 "Off" 1 "On" ;
+VAL_ 513 TurnLeft 0 "Off" 1 "On" ;
+VAL_ 513 TurnRight 0 "Off" 1 "On" ;
+VAL_ 513 Hazard 0 "Off" 1 "On" ;
+VAL_ 513 DayRunning 0 "Off" 1 "On" ;
+VAL_ 513 RearFog 0 "Off" 1 "On" ;
+VAL_ 513 FrontFog 0 "Off" 1 "On" ;
+VAL_ 513 InteriorLamp 0 "Off" 1 "On" ;
+VAL_ 513 AutoLight 0 "Off" 1 "On" ;
+VAL_ 513 LightFault 0 "None" 1 "LowBeamFault" 2 "PositionFault" 3 "TurnFault" ;
+VAL_ 514 AcOn 0 "Off" 1 "On" ;
+VAL_ 514 DefrostFront 0 "Off" 1 "On" ;
+VAL_ 514 DefrostRear 0 "Off" 1 "On" ;
+VAL_ 514 Recirculation 0 "Off" 1 "On" ;
+VAL_ 514 SeatHeatDriver 0 "Off" 1 "Low" 2 "Mid" 3 "High" ;
+VAL_ 514 SeatHeatPassenger 0 "Off" 1 "Low" 2 "Mid" 3 "High" ;
+VAL_ 514 ClimateMode 0 "Auto" 1 "Cool" 2 "Heat" 3 "Vent" ;
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "Baudrate" INT 0 10000000;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_ "BusType" "";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "BusType" "CAN";
+BA_ "Baudrate" 500000;
+BA_ "GenMsgCycleTime" BO_ 512 100;
+BA_ "GenMsgCycleTime" BO_ 513 100;
+BA_ "GenMsgCycleTime" BO_ 514 200;

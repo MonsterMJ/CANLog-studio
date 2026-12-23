@@ -1,0 +1,29 @@
+# Rust 构建产物
+/target/
+**/target/
+*.pdb
+*.rlib
+
+# 可执行文件与发布包
+*.exe
+*.dll
+*.zip
+
+# 本地设置与临时文件
+canlog-studio.settings.json
+.cargo/
+.qoder-office-docx-locks/
+.qoder/
+=12
+*.bak
+*.bak_s*
+
+# 本地自检数据（含真实项目 DBC/工程，切勿公开）
+/testdata/
+
+# 内部笔记与手册原始生成资源
+/docs/manual-src/
+/docs/graphics-desktop-todo.md
+
+# 根目录重复的发布物（仓库内保留 docs/ 下的用户手册）
+/CANLog Studio 用户手册.docx

@@ -1,0 +1,126 @@
+VERSION ""
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    BA_DEF_DEF_
+    BA_DEF_REL_
+    BA_REL_
+    BA_DEF_DEF_REL_
+    BU_SG_REL_
+    BU_EV_REL_
+    BU_BO_REL_
+    SIG_GROUP_
+    SIG_VALTYPE_
+    SG_MUL_VAL_
+
+BS_: 500000
+
+BU_: BrakeECU SteerECU Tester
+
+BO_ 768 CHS_BrakeInfo: 16 BrakeECU
+ SG_ BrakePressure : 0|12@1+ (0.1,0) [0|409.5] "bar" Tester
+ SG_ BrakePedal : 12|8@1+ (0.4,0) [0|100] "%" Tester
+ SG_ BrakeActive : 20|1@1+ (1,0) [0|1] "" Tester
+ SG_ ParkBrake : 21|1@1+ (1,0) [0|1] "" Tester
+ SG_ AbsActive : 22|1@1+ (1,0) [0|1] "" Tester
+ SG_ EscActive : 23|1@1+ (1,0) [0|1] "" Tester
+ SG_ BrakeTempFL : 24|10@1+ (1,-40) [-40|983] "degC" Tester
+ SG_ BrakeTempFR : 34|10@1+ (1,-40) [-40|983] "degC" Tester
+ SG_ BrakeTempRL : 44|10@1+ (1,-40) [-40|983] "degC" Tester
+ SG_ BrakeTempRR : 54|10@1+ (1,-40) [-40|983] "degC" Tester
+ SG_ BrakeFault : 64|8@1+ (1,0) [0|255] "" Tester
+ SG_ BrakeTorqueReq : 72|12@1+ (0.5,0) [0|2047.5] "Nm" Tester
+ SG_ DecelReq : 84|8@1+ (0.01,0) [0|2.55] "g" Tester
+ SG_ BrakeMode : 92|3@1+ (1,0) [0|5] "" Tester
+
+BO_ 769 CHS_SteerInfo: 16 SteerECU
+ SG_ SteerAngle : 0|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "deg" Tester
+ SG_ SteerTorque : 16|12@1+ (0.05,-100) [-100|104.75] "Nm" Tester
+ SG_ SteerRate : 28|12@1+ (0.5,-1024) [-1024|1023.5] "deg/s" Tester
+ SG_ SteerMode : 40|3@1+ (1,0) [0|5] "" Tester
+ SG_ LkaActive : 43|1@1+ (1,0) [0|1] "" Tester
+ SG_ LkaTorque : 44|10@1+ (0.05,0) [0|51.15] "Nm" Tester
+ SG_ SasFault : 54|4@1+ (1,0) [0|15] "" Tester
+ SG_ SteerAngleRef : 64|16@1+ (0.1,-3276.8) [-3276.8|3276.7] "deg" Tester
+ SG_ DriverHandsOn : 80|1@1+ (1,0) [0|1] "" Tester
+
+BO_ 770 CHS_WheelSpeed: 16 BrakeECU
+ SG_ WheelSpeedFL : 0|16@1+ (0.01,0) [0|655.35] "km/h" Tester
+ SG_ WheelSpeedFR : 16|16@1+ (0.01,0) [0|655.35] "km/h" Tester
+ SG_ WheelSpeedRL : 32|16@1+ (0.01,0) [0|655.35] "km/h" Tester
+ SG_ WheelSpeedRR : 48|16@1+ (0.01,0) [0|655.35] "km/h" Tester
+ SG_ WheelPulseFL : 64|16@1+ (1,0) [0|65535] "pulse" Tester
+ SG_ WheelPulseFR : 80|16@1+ (1,0) [0|65535] "pulse" Tester
+ SG_ WheelPulseRL : 96|16@1+ (1,0) [0|65535] "pulse" Tester
+ SG_ WheelPulseRR : 112|16@1+ (1,0) [0|65535] "pulse" Tester
+
+CM_ "底盘 CAN FD 示例网络";
+CM_ BU_ BrakeECU "制动控制器";
+CM_ BU_ SteerECU "转向控制器";
+CM_ BU_ Tester "测试设备";
+CM_ BO_ 768 "制动系统状态";
+CM_ SG_ 768 BrakePressure "制动管路压力";
+CM_ SG_ 768 BrakePedal "制动踏板开度";
+CM_ SG_ 768 BrakeActive "制动激活";
+CM_ SG_ 768 ParkBrake "驻车制动";
+CM_ SG_ 768 AbsActive "ABS 激活";
+CM_ SG_ 768 EscActive "ESC 激活";
+CM_ SG_ 768 BrakeTempFL "左前制动盘温度";
+CM_ SG_ 768 BrakeTempFR "右前制动盘温度";
+CM_ SG_ 768 BrakeTempRL "左后制动盘温度";
+CM_ SG_ 768 BrakeTempRR "右后制动盘温度";
+CM_ SG_ 768 BrakeFault "制动系统故障码";
+CM_ SG_ 768 BrakeTorqueReq "请求制动扭矩";
+CM_ SG_ 768 DecelReq "请求减速度";
+CM_ SG_ 768 BrakeMode "制动模式";
+CM_ BO_ 769 "转向系统状态";
+CM_ SG_ 769 SteerAngle "方向盘转角";
+CM_ SG_ 769 SteerTorque "转向扭矩";
+CM_ SG_ 769 SteerRate "转向角速度";
+CM_ SG_ 769 SteerMode "转向模式";
+CM_ SG_ 769 LkaActive "车道保持激活";
+CM_ SG_ 769 LkaTorque "车道保持叠加扭矩";
+CM_ SG_ 769 SasFault "转角传感器故障";
+CM_ SG_ 769 SteerAngleRef "目标方向盘转角";
+CM_ SG_ 769 DriverHandsOn "驾驶员手握方向盘";
+CM_ BO_ 770 "四轮轮速与脉冲计数";
+CM_ SG_ 770 WheelSpeedFL "左前轮速";
+CM_ SG_ 770 WheelSpeedFR "右前轮速";
+CM_ SG_ 770 WheelSpeedRL "左后轮速";
+CM_ SG_ 770 WheelSpeedRR "右后轮速";
+CM_ SG_ 770 WheelPulseFL "左前轮脉冲计数";
+CM_ SG_ 770 WheelPulseFR "右前轮脉冲计数";
+CM_ SG_ 770 WheelPulseRL "左后轮脉冲计数";
+CM_ SG_ 770 WheelPulseRR "右后轮脉冲计数";
+VAL_ 768 BrakeActive 0 "No" 1 "Yes" ;
+VAL_ 768 ParkBrake 0 "Off" 1 "On" ;
+VAL_ 768 AbsActive 0 "No" 1 "Yes" ;
+VAL_ 768 EscActive 0 "No" 1 "Yes" ;
+VAL_ 768 BrakeFault 0 "None" 1 "SensorFault" 2 "OverTemp" 3 "ValveFault" ;
+VAL_ 768 BrakeMode 0 "Normal" 1 "Sport" 2 "Comfort" 3 "Emergency" ;
+VAL_ 769 SteerMode 0 "Comfort" 1 "Normal" 2 "Sport" 3 "Auto" ;
+VAL_ 769 LkaActive 0 "Off" 1 "On" ;
+VAL_ 769 SasFault 0 "None" 1 "ZeroPointFault" 2 "SignalFault" ;
+VAL_ 769 DriverHandsOn 0 "HandsOff" 1 "HandsOn" ;
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "Baudrate" INT 0 10000000;
+BA_DEF_ "DataRate" INT 0 10000000;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_DEF_ "BusType" "";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_DEF_DEF_ "DataRate" 2000000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "BusType" "CAN FD";
+BA_ "Baudrate" 500000;
+BA_ "DataRate" 2000000;
+BA_ "GenMsgCycleTime" BO_ 768 20;
+BA_ "VFrameFormat" BO_ 768 14;
+BA_ "GenMsgCycleTime" BO_ 769 20;
+BA_ "VFrameFormat" BO_ 769 14;
+BA_ "GenMsgCycleTime" BO_ 770 10;
+BA_ "VFrameFormat" BO_ 770 14;

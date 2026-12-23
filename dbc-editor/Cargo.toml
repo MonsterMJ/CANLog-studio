@@ -1,0 +1,15 @@
+[package]
+name = "dbc-editor"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[[bin]]
+name = "DBC_Editor"
+path = "src/main.rs"
+
+[dependencies]
+canlog-core = { path = "../core" }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "clipboard"] }
+egui_extras = "0.38"
+rfd = "0.15"

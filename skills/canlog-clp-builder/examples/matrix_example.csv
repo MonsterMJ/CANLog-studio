@@ -1,0 +1,7 @@
+序号,总线名称,通道号,总线类型,DBC文件,报文名称,报文ID,发送节点
+1,Powertrain,1,CAN FD,powertrain.dbc,PT_MotorInfo,0x100,PT_ECU
+2,Powertrain,1,CAN FD,powertrain.dbc,PT_Status,0x120,VCU
+3,Body,2,经典CAN,body.dbc,BDY_DoorStatus,0x200,BCM
+4,Chassis,3,CAN FD,chassis.dbc,CHS_BrakeInfo,0x300,BrakeECU
+5,EthApp,3,以太网,,EthApp_Traffic,/,EthApp
+6,EthSensor,5,以太网,,EthSensor_Traffic,/,EthSensor

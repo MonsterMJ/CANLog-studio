@@ -1,0 +1,21 @@
+[package]
+name = "canlog-studio"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace]
+members = ["core", "ui", "dbc-editor"]
+
+[dependencies]
+canlog-core = { path = "core" }
+canlog-ui = { path = "ui" }
+
+[patch.crates-io]
+winit = { path = "vendor/winit" }
+
+[profile.release]
+opt-level = "s"
+lto = false
+codegen-units = 1
+strip = true
