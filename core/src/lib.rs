@@ -4,14 +4,52 @@ pub mod dbc;
 pub mod log;
 pub mod project;
 
+fn find_testdata_dir() -> std::path::PathBuf {
+    let mut bases = Vec::new();
+    if let Ok(cwd) = std::env::current_dir() {
+        bases.push(cwd);
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            bases.push(dir.to_path_buf());
+        }
+    }
+    for base in &bases {
+        for dir in base.ancestors() {
+            let cand = dir.join("testdata");
+            if cand.is_dir() {
+                return cand;
+            }
+        }
+    }
+    std::path::PathBuf::from("testdata")
+}
+
+fn find_test_dbc(dir: &std::path::Path) -> std::path::PathBuf {
+    std::fs::read_dir(dir)
+        .ok()
+        .and_then(|entries| {
+            entries
+                .filter_map(|e| e.ok().map(|e| e.path()))
+                .filter(|p| {
+                    p.extension()
+                        .and_then(|s| s.to_str())
+                        .map(|ext| ext.eq_ignore_ascii_case("dbc"))
+                        .unwrap_or(false)
+                })
+                .min()
+        })
+        .unwrap_or_else(|| dir.join("sample.dbc"))
+}
+
 pub fn selftest() {
-    use std::path::Path;
-    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../testdata");
+    let dir = find_testdata_dir();
     match project::Project::load(&dir.join("test.clp")) {
         Ok(p) => println!("project ok: {} buses={}", p.name, p.buses.len()),
         Err(e) => println!("project err: {e}"),
     }
-    match dbc::Database::load(&dir.join("ICAN.dbc")) {
+    let dbc_path = find_test_dbc(&dir);
+    match dbc::Database::load(&dbc_path) {
         Ok(db) => {
             println!("dbc ok: {} messages={}", db.name, db.messages.len());
             for (id, ext) in [(0x180u32, false), (0x34C, false)] {

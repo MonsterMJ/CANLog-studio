@@ -2900,10 +2900,12 @@ impl App {
                     }
                 }
             }
-            if let Some(ws) = Path::new(env!("CARGO_MANIFEST_DIR")).parent() {
-                candidates.push(ws.join(name));
+        if let Ok(cwd) = std::env::current_dir() {
+            for anc in cwd.ancestors() {
+                candidates.push(anc.join(name));
             }
         }
+    }
         candidates.into_iter().find(|p| p.is_file())
     }
 
